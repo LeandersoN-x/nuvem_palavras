@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "dsl.h"
-
+#include <string.h>
 extern int line_num;  /* acessa a variavel de contagem de linhas definida no flex */
 int  yylex(void); /* função do scanner, fornece os tokens ao parser */
 void yyerror(const char *s); /* função para tratar e imprimir erros sintaticos */
@@ -48,7 +48,19 @@ load_stmt:
     ;
 
 ignore_stmt:
-        IGNORA stop_list SEMI { cfg.stopwords = $2; }
+        IGNORA stop_list SEMI
+        {
+            if ($2.n == 1 &&
+                strlen($2.items[0]) >= 4 &&
+                strcmp($2.items[0] + strlen($2.items[0]) - 4, ".txt") == 0)
+            {
+                cfg.stopwords = load_stopwords_file($2.items[0]);
+            }
+            else
+            {
+                cfg.stopwords = $2;
+            }
+        }
     ;
 
 stop_list:

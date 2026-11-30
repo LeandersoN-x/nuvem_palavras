@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #include "dsl.h"
 
 /*define a variavel global e inicializa todos os seus campos com 0 ou valores equivalentes a 0
@@ -24,6 +25,49 @@ static void py_string(FILE *f, const char *s) {
         fputc(*s, f);
     }
     fputc('"', f);
+}
+
+/*lê o arquivo .txt passado no IGNORA "stopwords.txt"; 
+  e adiciona as palavras na lista, o arquivo deve ter uma palavra por linha!!
+*/
+StrList load_stopwords_file(const char *path)
+{
+    StrList list = {0};
+    FILE *file = fopen(path, "r");
+
+    if (!file) {
+        fprintf(stderr,
+                "Erro semantico: nao foi possivel abrir o arquivo '%s'.\n",
+                path);
+        exit(1);
+    }
+
+    char line[4096];
+
+    while (fgets(line, sizeof(line), file)) {
+        char *word = line;
+
+        while (isspace((unsigned char)*word)) {
+            word++;
+        }
+
+        char *end = word + strlen(word);
+
+        while (end > word && isspace((unsigned char)end[-1])) {
+            end--;
+        }
+
+        *end = '\0';
+
+        if (*word == '\0') {
+            continue;
+        }
+
+        add_to_list(&list, word);
+    }
+
+    fclose(file);
+    return list;
 }
 
 /*recebe um ponteiro constante para a estrutura Config

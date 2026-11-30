@@ -32,5 +32,6 @@ extern Config cfg; /* declara que existe uma variavel global cfg definida em out
 
 void add_to_list(StrList *l, const char *s);  /*declara a função responsável por adicionar na lista */
 void emit_python(const Config *c); /*declara a função responsável por gerar o código python*/
+StrList load_stopwords_file(const char *path); /*declara a função responsável por carregar as stopwords a partir de um txt*/
 
 #endif
