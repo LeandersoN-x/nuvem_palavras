@@ -3,8 +3,11 @@
 #include <string.h>
 #include "dsl.h"
 
+/*define a variavel global e inicializa todos os seus campos com 0 ou valores equivalentes a 0
+  essa variavel é compartilhada com o parser (declaração no dsl.h) */
 Config cfg = {0};
 
+/*adiciona na lista dinamicamente */
 void add_to_list(StrList *l, const char *s) {
     if (l->n == l->cap) {
         l->cap = l->cap ? l->cap * 2 : 8;
@@ -13,6 +16,7 @@ void add_to_list(StrList *l, const char *s) {
     l->items[l->n++] = strdup(s);
 }
 
+/*adapta strings recebidas da dsl para serem escritas entre aspas duplas no código Python gerado.*/
 static void py_string(FILE *f, const char *s) {
     fputc('"', f);
     for (; *s; s++) {
@@ -22,6 +26,12 @@ static void py_string(FILE *f, const char *s) {
     fputc('"', f);
 }
 
+/*recebe um ponteiro constante para a estrutura Config
+  o primeiro if, verifica se o comando CARREGA foi utilizado
+  o segundo if, verifica se o comando RENDERIZA foi reconhecido e se o arquivo de saida foi definido
+
+  criação/sobrescrita do arquivo python, consultar em generated_wordcloud.py
+*/
 void emit_python(const Config *c) {
     if (!c->source) {
         fprintf(stderr, "Erro semantico: faltou o comando CARREGA.\n");

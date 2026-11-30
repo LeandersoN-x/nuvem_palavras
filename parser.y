@@ -3,11 +3,16 @@
 #include <stdlib.h>
 #include "dsl.h"
 
-extern int line_num;
-int  yylex(void);
-void yyerror(const char *s);
+extern int line_num;  /* acessa a variavel de contagem de linhas definida no flex */
+int  yylex(void); /* função do scanner, fornece os tokens ao parser */
+void yyerror(const char *s); /* função para tratar e imprimir erros sintaticos */
 %}
 
+/* permite que os tokens e os nao terminais carreguem valores semanticos de diferentes tipos
+    num	int	    >  Valores numéricos, como frequências e quantidade de palavras.
+    str	char *	>  Strings, como nomes de arquivos e mapas de cores.
+    sl	StrList	>  Lista de palavras a serem ignoradas.
+*/
 %union {
     int      num;
     char    *str;
@@ -16,9 +21,9 @@ void yyerror(const char *s);
 
 %token CARREGA IGNORA FREQ_MIN FREQ_MAX MIN_LEN RENDERIZA
 %token NUVEM TOP COLORMAP SAIDA SEMI COMMA
-%token <num> NUM
-%token <str> STRING
-%type  <sl>  stop_list
+%token <num> NUM            /*define que o token NUM possua valor semantico do tipo num correspondente ao campo num da uniao */
+%token <str> STRING  /*define que o token STRING possua valor semantico do tipo char* */
+%type  <sl>  stop_list  /*define que o não terminal stop_list possua valor semantico do tipo StrList */
 
 %%
 

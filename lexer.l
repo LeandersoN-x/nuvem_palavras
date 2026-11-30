@@ -5,10 +5,12 @@
 #include "dsl.h"
 #include "parser.tab.h"
 
-int line_num = 1;
+int line_num = 1; /* essa variavel guarda o numero da linha atual do arquivo txt, pois assim é possível saber em qual linha ocorre erro (se houver) */
 %}
 
-%option noyywrap
+/* desativa a necessidade de se implementar  a função yywrap, sem isso o flex pode exigir uma função adicional para definir o que fazer ao atingir o fim de entrada*/
+%option noyywrap 
+
 
 %%
 "CARREGA"    { return CARREGA; }
@@ -24,7 +26,7 @@ int line_num = 1;
 ";"          { return SEMI; }
 ","          { return COMMA; }
 [0-9]+       { yylval.num = atoi(yytext); return NUM; }
-\"[^\"]*\"   {
+\"[^\"]*\"   {  /* reconhece strings delimitadas por aspas duplas, por exemplo, ao ler "feedback.txt" elimina a aspas duplas e fica apenas com o nome do arquivo feedback.txt */
                 size_t len = strlen(yytext);
                 yylval.str = (char *) malloc(len - 1);
                 memcpy(yylval.str, yytext + 1, len - 2);
