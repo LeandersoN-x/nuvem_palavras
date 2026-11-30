@@ -1,10 +1,17 @@
-# Dependências (uma vez)
-sudo apt install flex bison gcc
-pip install wordcloud matplotlib
+# Nuvem de Palavras DSL
 
-# Compilar a DSL
-make
+## Execução
 
-# Transpilar e executar
-./nuvem-dsl exemplo.dsl
-python3 generated_wordcloud.py
+Para executar o projeto, basta rodar o script `run.sh` passando o arquivo `.dsl` como argumento:
+
+```bash
+./run.sh exemplo.dsl
+```
+
+Caso queira utilizar o arquivo padrão (`exemplo.dsl`), basta executar:
+
+```bash
+./run.sh
+```
+
+O script realiza a compilação do projeto, interpreta o arquivo DSL, gera o script Python e executa a geração da nuvem de palavras.
